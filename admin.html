@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Controle - Voz da Cidade</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-theme">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-content">
+      <a href="admin.html" class="brand">
+        <div class="brand-logo">VC</div>
+        <div class="brand-text">Voz da<span>Cidade</span> <span class="badge badge-status-nova" style="font-size: 10px; margin-left: 8px; vertical-align: middle;">Painel</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="btn btn-outline btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>Ver Portal Público</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Admin Header -->
+  <header class="container admin-header">
+    <div class="admin-title-box">
+      <h1>Painel de Monitoramento</h1>
+      <p>Gerencie e analise as sugestões e demandas enviadas pela população em tempo real.</p>
+    </div>
+    <div class="admin-actions">
+      <button id="btn-generate-mock" class="btn btn-secondary btn-sm">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+        Gerar Dados de Teste
+      </button>
+      <button id="btn-reset-db" class="btn btn-danger btn-sm">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+        Limpar Dados
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Metrics Grid -->
+    <section class="metrics-grid">
+      <!-- Card 1: Total Sugestões -->
+      <div class="glass-card metric-card">
+        <div class="metric-icon blue">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        </div>
+        <div class="metric-info">
+          <span class="metric-value" id="metric-total">0</span>
+          <span class="metric-label">Total de Sugestões</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Adotadas na Campanha -->
+      <div class="glass-card metric-card">
+        <div class="metric-icon green">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        </div>
+        <div class="metric-info">
+          <span class="metric-value" id="metric-adotadas">0</span>
+          <span class="metric-label">Adotadas na Campanha</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Urgência Alta -->
+      <div class="glass-card metric-card">
+        <div class="metric-icon amber">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </div>
+        <div class="metric-info">
+          <span class="metric-value" id="metric-urgentes">0</span>
+          <span class="metric-label">Demandas Urgentes</span>
+        </div>
+      </div>
+
+      <!-- Card 4: Engajamento (Votos) -->
+      <div class="glass-card metric-card">
+        <div class="metric-icon indigo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        </div>
+        <div class="metric-info">
+          <span class="metric-value" id="metric-votos">0</span>
+          <span class="metric-label">Total de Votos/Apoio</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analytics Charts Section -->
+    <section class="analytics-grid">
+      <!-- Chart 1: Categories distribution -->
+      <div class="glass-card">
+        <h3 style="font-size: 16px; margin-bottom: 20px;">Sugestões por Categoria</h3>
+        <div class="chart-container" id="category-chart-wrapper">
+          <!-- Rendered dynamically via SVG in JS -->
+        </div>
+      </div>
+
+      <!-- Chart 2: Neighborhood distribution -->
+      <div class="glass-card">
+        <h3 style="font-size: 16px; margin-bottom: 20px;">Demandas por Bairro (Top 5)</h3>
+        <div class="chart-container" id="neighborhood-chart-wrapper">
+          <!-- Rendered dynamically via SVG in JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Proposals Table -->
+    <section class="glass-card" style="margin-bottom: 60px;">
+      <div class="admin-toolbar">
+        <div class="admin-toolbar-left">
+          <div class="search-wrapper" style="max-width: 350px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="admin-search-input" class="form-control" placeholder="Buscar por termo, bairro, cidadão...">
+          </div>
+          
+          <select id="admin-filter-category" class="form-control filter-select">
+            <option value="all">Todas as categorias</option>
+            <option value="saude">Saúde</option>
+            <option value="educacao">Educação</option>
+            <option value="seguranca">Segurança</option>
+            <option value="transporte">Transporte</option>
+            <option value="infraestrutura">Infraestrutura</option>
+            <option value="cultura">Cultura</option>
+            <option value="meio-ambiente">Meio Ambiente</option>
+            <option value="esporte">Esporte</option>
+            <option value="outros">Outros</option>
+          </select>
+
+          <select id="admin-filter-status" class="form-control filter-select">
+            <option value="all">Todos os Status</option>
+            <option value="nova">Novas</option>
+            <option value="analise">Em Análise</option>
+            <option value="adotada">Adotadas na Campanha</option>
+            <option value="arquivada">Arquivadas</option>
+          </select>
+
+          <select id="admin-filter-approved" class="form-control filter-select" style="width: 160px;">
+            <option value="all">Toda Moderação</option>
+            <option value="pending">Pendentes</option>
+            <option value="approved">Aprovadas</option>
+          </select>
+        </div>
+        
+        <button id="btn-export-csv" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Exportar CSV
+        </button>
+      </div>
+
+      <!-- Table responsive wrapper -->
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Cidadão</th>
+              <th>Bairro</th>
+              <th>Categoria</th>
+              <th>Urgência</th>
+              <th>Votos</th>
+              <th>Status</th>
+              <th style="text-align: right;">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body">
+            <!-- Dynamically populated via JS -->
+            <tr>
+              <td colspan="8" class="empty-state">
+                <p>Nenhuma sugestão cadastrada ou encontrada com os filtros atuais.</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Details View -->
+  <div class="modal-backdrop" id="details-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="modal-title" style="font-size: 18px;">Detalhes da Sugestão</h3>
+        <button class="modal-close" id="btn-close-modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-content">
+        <!-- Content injected dynamically by JS -->
+      </div>
+      <div class="modal-footer">
+        <div style="display: flex; gap: 16px; flex: 1; flex-wrap: wrap;">
+          <div>
+            <label for="modal-status-select" style="display:block; font-size:11px; font-weight:600; text-transform:uppercase; color:var(--text-muted); margin-bottom:6px;">Status da Proposta</label>
+            <select id="modal-status-select" class="form-control" style="max-width: 180px;">
+              <option value="nova">Nova</option>
+              <option value="analise">Em Análise</option>
+              <option value="adotada">Adotada na Campanha</option>
+              <option value="arquivada">Arquivada</option>
+            </select>
+          </div>
+          <div>
+            <label for="modal-approved-select" style="display:block; font-size:11px; font-weight:600; text-transform:uppercase; color:var(--text-muted); margin-bottom:6px;">Moderação / Exibição</label>
+            <select id="modal-approved-select" class="form-control" style="max-width: 180px;">
+              <option value="false">Oculta (Pendente)</option>
+              <option value="true">Pública (Aprovada)</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-actions">
+          <button id="btn-save-modal" class="btn btn-primary">Salvar Alterações</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Main Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>

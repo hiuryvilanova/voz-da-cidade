@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voz da Cidade - Plataforma de Participação Popular</title>
+  <meta name="description" content="Envie suas sugestões, propostas e problemas do seu bairro para a nossa campanha. Juntos podemos construir uma cidade melhor!">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="public-theme">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-content">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">VC</div>
+        <div class="brand-text">Voz da<span>Cidade</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="admin.html" class="btn btn-outline btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+          <span>Painel de Campanha</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero container">
+    <div class="hero-subtitle">Participação Popular</div>
+    <h1>Sua voz na nossa campanha</h1>
+    <p class="hero-description">
+      Queremos ouvir você! Envie propostas, aponte problemas do seu bairro e ajude a estruturar nosso plano de governo com soluções reais para os desafios do dia a dia.
+    </p>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="main-layout">
+      
+      <!-- Left Column: Suggestion Form -->
+      <aside class="sticky-aside">
+        <div class="glass-card">
+          <h2 class="aside-title">Enviar Sugestão</h2>
+          <p class="aside-desc">Preencha os dados abaixo para enviar sua proposta ou relatar um problema.</p>
+          
+          <form id="proposal-form" novalidate>
+            <!-- Name (Optional) -->
+            <div class="form-group">
+              <label for="input-name">Seu Nome (Opcional)</label>
+              <input type="text" id="input-name" class="form-control" placeholder="Ex: Maria Silva ou deixe em branco">
+            </div>
+
+            <!-- WhatsApp (Optional) -->
+            <div class="form-group">
+              <label for="input-whatsapp">Seu WhatsApp (Opcional - para contato da equipe)</label>
+              <input type="tel" id="input-whatsapp" class="form-control" placeholder="Ex: (61) 99999-9999">
+            </div>
+
+            <!-- Neighborhood (Required) -->
+            <div class="form-group">
+              <label for="select-neighborhood">Sua Região Administrativa / Bairro (DF) *</label>
+              <select id="select-neighborhood" class="form-control" required>
+                <option value="" disabled selected>Selecione sua Região...</option>
+                <option value="Plano Piloto">Plano Piloto</option>
+                <option value="Águas Claras">Águas Claras</option>
+                <option value="Ceilândia">Ceilândia</option>
+                <option value="Cruzeiro">Cruzeiro</option>
+                <option value="Gama">Gama</option>
+                <option value="Guará">Guará</option>
+                <option value="Itapoã">Itapoã</option>
+                <option value="Jardim Botânico">Jardim Botânico</option>
+                <option value="Lago Norte">Lago Norte</option>
+                <option value="Lago Sul">Lago Sul</option>
+                <option value="Paranoá">Paranoá</option>
+                <option value="Park Way">Park Way</option>
+                <option value="Planaltina">Planaltina</option>
+                <option value="Recanto das Emas">Recanto das Emas</option>
+                <option value="Riacho Fundo">Riacho Fundo</option>
+                <option value="Riacho Fundo II">Riacho Fundo II</option>
+                <option value="Samambaia">Samambaia</option>
+                <option value="Santa Maria">Santa Maria</option>
+                <option value="São Sebastião">São Sebastião</option>
+                <option value="Sobradinho">Sobradinho</option>
+                <option value="Sudoeste/Octogonal">Sudoeste / Octogonal</option>
+                <option value="Taguatinga">Taguatinga</option>
+                <option value="Vicente Pires">Vicente Pires</option>
+                <option value="Sol Nascente/Pôr do Sol">Sol Nascente / Pôr do Sol</option>
+                <option value="Arniqueira">Arniqueira</option>
+                <option value="Outras Regiões">Outra Região do DF</option>
+              </select>
+            </div>
+
+            <!-- Category (Required) -->
+            <div class="form-group">
+              <label for="select-category">Tema / Categoria *</label>
+              <select id="select-category" class="form-control" required>
+                <option value="" disabled selected>Selecione um tema...</option>
+                <option value="saude">Saúde</option>
+                <option value="educacao">Educação</option>
+                <option value="seguranca">Segurança</option>
+                <option value="transporte">Transporte & Mobilidade</option>
+                <option value="infraestrutura">Infraestrutura & Saneamento</option>
+                <option value="cultura">Cultura & Lazer</option>
+                <option value="meio-ambiente">Meio Ambiente</option>
+                <option value="esporte">Esporte</option>
+                <option value="outros">Outros temas</option>
+              </select>
+            </div>
+
+            <!-- Urgency Level -->
+            <div class="form-group">
+              <label>Nível de Urgência *</label>
+              <div class="radio-cards">
+                <label class="radio-card">
+                  <input type="radio" name="urgency" id="urgency-low" value="baixa" checked>
+                  <div class="radio-card-content">
+                    <span class="radio-card-title">Baixa</span>
+                    <span class="radio-card-desc">Planejamento</span>
+                  </div>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="urgency" id="urgency-medium" value="media">
+                  <div class="radio-card-content">
+                    <span class="radio-card-title">Média</span>
+                    <span class="radio-card-desc">Melhoria</span>
+                  </div>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="urgency" id="urgency-high" value="alta">
+                  <div class="radio-card-content">
+                    <span class="radio-card-title">Alta</span>
+                    <span class="radio-card-desc">Urgente</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Proposal text (Required) -->
+            <div class="form-group">
+              <label for="textarea-description">Descreva a sugestão ou problema *</label>
+              <textarea id="textarea-description" class="form-control" rows="5" placeholder="Detalhe o problema que observou e, se possível, sugira uma solução..." required></textarea>
+            </div>
+
+            <!-- LGPD Consent (Required) -->
+            <div class="form-group" style="display:flex; gap:10px; align-items:flex-start; margin-top:15px; margin-bottom:20px;">
+              <input type="checkbox" id="checkbox-lgpd" required style="margin-top:4px; cursor:pointer;">
+              <label for="checkbox-lgpd" style="font-weight:normal; font-size:12px; cursor:pointer; line-height:1.4; color:var(--text-muted);">
+                Autorizo a divulgação pública da minha sugestão e o contato da equipe de campanha se eu tiver preenchido meu WhatsApp. *
+              </label>
+            </div>
+
+            <!-- Submit button -->
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              Enviar Proposta
+            </button>
+          </form>
+        </div>
+      </aside>
+
+      <!-- Right Column: Proposal Explorer Feed -->
+      <section class="feed-section">
+        <!-- Search & Filter Toolbar -->
+        <div class="glass-card toolbar">
+          <div class="search-wrapper">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="search-input" class="form-control" placeholder="Buscar por palavra-chave, bairro, tema...">
+          </div>
+          <select id="filter-category" class="form-control filter-select">
+            <option value="all">Todas as categorias</option>
+            <option value="saude">Saúde</option>
+            <option value="educacao">Educação</option>
+            <option value="seguranca">Segurança</option>
+            <option value="transporte">Transporte & Mobilidade</option>
+            <option value="infraestrutura">Infraestrutura</option>
+            <option value="cultura">Cultura & Lazer</option>
+            <option value="meio-ambiente">Meio Ambiente</option>
+            <option value="esporte">Esporte</option>
+            <option value="outros">Outros</option>
+          </select>
+        </div>
+
+        <!-- Feed List header -->
+        <div class="feed-header">
+          <div class="feed-title">Ideias e Demandas da População</div>
+          <div class="feed-count" id="feed-count-display">Carregando sugestões...</div>
+        </div>
+
+        <!-- Proposals Feed Container -->
+        <div id="proposals-container" class="proposals-feed">
+          <!-- Dynamically populated via JS -->
+          <div class="empty-state">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <h3>Nenhuma proposta encontrada</h3>
+            <p>Seja o primeiro a enviar uma proposta para o seu bairro!</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Toast notifications container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Main Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
